@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-
+import { AuthProvider } from "./context/AuthContext";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -16,13 +15,9 @@ export default function RootLayout({
 }>) {
   return (
     <html data-theme="cupcake" lang="en">
-      <body
-        className={` antialiased bg-white h-screen`}
-      >
-        {children}
+      <body className={` antialiased bg-white h-screen`}>
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
 }
-
-

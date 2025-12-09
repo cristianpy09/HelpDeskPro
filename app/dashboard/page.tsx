@@ -1,12 +1,18 @@
-import React from "react";
-import ListCard from "../components/ListCard";
+"use client"
 
-export default async function Home() {
+import ClientDashboard from "../components/pages/ClientDashboard";
+import AgentDashboard from "../components/pages/AgentDashboard";
+import { useAuth } from "../context/AuthContext";
+
+export default function Dashboard() {
+  const { user } = useAuth();
+
+  if (!user) return <div>Cargando...</div>;
+
   return (
-    <div className="flex flex-col justify-center items-center">
-      <h1 className="mb-50">Gestion de tickets</h1>
-
-      <ListCard />
+    <div>
+      {user.role === "client" && <ClientDashboard />}
+      {user.role === "agent" && <AgentDashboard />}
     </div>
   );
 }
