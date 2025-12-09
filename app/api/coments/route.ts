@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import Comment from "@/app/types/coments";
+import Comment from "@/app/models/coments";
 import dbConnect from "@/app/libs/dbConnect";
 
 // GET /api/comments?ticketId=xxx

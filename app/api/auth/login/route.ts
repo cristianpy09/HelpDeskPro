@@ -1,8 +1,6 @@
 // app/api/auth/login/route.ts
-
 import dbConnect from "@/app/libs/dbConnect";
-import User from "@/app/types/user";
-
+import User from "@/app/models/user";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
@@ -10,14 +8,14 @@ export async function POST(req: Request) {
     await dbConnect();
     const { email, password } = await req.json();
 
-    const user = await User.findOne({ email });
-    if (!user)
+    const user = await User.findOne({ email, password }); // comparación directa
+    if (!user) {
       return NextResponse.json(
-        { error: "Usuario no encontrado" },
-        { status: 404 }
+        { error: "Usuario o contraseña incorrecta" },
+        { status: 401 }
       );
+    }
 
-    // Aquí podrías generar un token JWT si quieres
     return NextResponse.json({
       id: user._id,
       name: user.name,

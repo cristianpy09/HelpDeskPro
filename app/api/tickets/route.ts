@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import Ticket from "@/app/types/tickets";
+import Ticket from "@/app/models/tickets";
 import dbConnect from "@/app/libs/dbConnect";
 
 // GET /api/tickets
