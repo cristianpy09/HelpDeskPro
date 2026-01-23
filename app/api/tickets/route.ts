@@ -1,21 +1,18 @@
 import { NextResponse } from "next/server";
 import { MockDB } from "@/app/libs/mockData";
-// import Ticket from "@/app/models/tickets";
-// import dbConnect from "@/app/libs/dbConnect";
 
-// GET /api/tickets
-export async function GET() {
-  // await dbConnect();
-  // const tickets = await Ticket.find({});
-  const tickets = await MockDB.getTickets();
-  return NextResponse.json(tickets);
-}
+export async function POST(request: Request) {
+  const body = await request.json();
+  const { title, description, priority } = body;
 
-// POST /api/tickets
-export async function POST(req: Request) {
-  // await dbConnect();
-  const body = await req.json();
-  // const ticket = await Ticket.create(body);
-  const ticket = await MockDB.createTicket(body);
-  return NextResponse.json(ticket, { status: 201 });
+  const newTicket = await MockDB.createTicket({
+     title,
+     description,
+     priority,
+     status: 'open',
+     // assuming current user for now as we don't have full auth context passed easily in this mock
+     createdBy: "65a0f1234567890123456790" 
+  });
+
+  return NextResponse.json(newTicket);
 }

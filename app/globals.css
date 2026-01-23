@@ -1,30 +1,96 @@
 @import "tailwindcss";
 
 @plugin "daisyui" {
-  themes:
-    light --default,
-    dark --prefersdark,
-    cupcake;
+  themes: light;
 }
 
 @theme {
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-secondary-500: #6366f1;
+  /* Retro / Brutalist Palette */
+  --color-retro-bg: #fdfbf7;      /* Off-white backend */
+  --color-retro-text: #1c1917;    /* Ink black */
+  --color-retro-primary: #f97316; /* Safety Orange */
+  --color-retro-secondary: #3b82f6; /* Blueprint Blue */
+  --color-retro-accent: #eab308;  /* Yellow */
+  --color-retro-border: #1c1917;  /* Solid black borders */
+  
+  --shadow-retro: 4px 4px 0px 0px #1c1917;
+  --shadow-retro-hover: 2px 2px 0px 0px #1c1917;
+  --shadow-retro-deep: 8px 8px 0px 0px #1c1917;
 }
 
 :root {
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(255, 255, 255, 0.5);
-  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --bg-color: var(--color-retro-bg);
+  --text-color: var(--color-retro-text);
 }
 
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Courier New', Courier, monospace; /* Retro mono feel */
+  overflow-x: hidden;
 }
+
+/* Utility Classes - Retro Style */
+@layer components {
+  /* Mapping old glass classes to retro style to maintain compatibility during refactor */
+  .glass-panel {
+    background-color: #ffffff;
+    border: 2px solid var(--color-retro-border);
+    box-shadow: var(--shadow-retro);
+  }
+
+  .glass-card {
+    background-color: #ffffff;
+    border: 2px solid var(--color-retro-border);
+    box-shadow: var(--shadow-retro);
+    @apply transition-transform duration-100;
+  }
+
+  .glass-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-retro-deep);
+    background-color: #fffbeb; /* Slight yellow tint on hover */
+  }
+
+  /* New Retro Classes */
+  .retro-container {
+    background-color: #ffffff;
+    border: 3px solid var(--color-retro-border);
+    box-shadow: var(--shadow-retro);
+    padding: 1.5rem;
+  }
+
+  .btn-premium {
+    @apply px-6 py-3 font-bold uppercase tracking-wider transition-all duration-100;
+    background-color: var(--color-retro-primary);
+    color: white;
+    border: 2px solid var(--color-retro-border);
+    box-shadow: var(--shadow-retro);
+    border-radius: 0; /* Square buttons */
+  }
+
+  .btn-premium:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #1c1917;
+    background-color: #ea580c;
+  }
+  
+  .input-premium {
+    @apply w-full px-4 py-3 bg-white text-black outline-none transition-all duration-100;
+    border: 2px solid var(--color-retro-border);
+    box-shadow: 2px 2px 0px 0px #d6d3d1;
+    border-radius: 0;
+  }
+
+  .input-premium:focus {
+    box-shadow: var(--shadow-retro);
+    border-color: var(--color-retro-primary);
+  }
+  
+  .title-gradient {
+    /* No gradients in retro, just bold text */
+    @apply text-black font-black uppercase tracking-tighter;
+  }
+}
+
+/* No Animations */

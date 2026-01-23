@@ -1,56 +1,80 @@
 import ListCard from "../components/ListCard";
 import React, { Suspense } from "react";
+import Navbar from "../components/Navbar";
+import CreateTicketModal from "../components/CreateTicketModal";
+import { MockDB } from "../libs/mockData";
+// import { getServerSession } from "next-auth"; // If using next-auth properly
 
-export default function Dashboard() {
+export default async function Dashboard() {
+  // Mocking session retrieval for 'client' role
+  // In real app: const session = await getServerSession(authOptions);
+  // const userEmail = session?.user?.email;
+  // const user = await MockDB.findUserByEmail("client@blabs.com"); // Hardcoded for this task constraint
+
+  // Actually, let's just use the ID we know is 'client' from mockData.ts
+  // Client ID: 65a0f1234567890123456790
+  const CLIENT_ID = "65a0f1234567890123456790";
+
+  const allTickets = await MockDB.getTickets();
+  // Filter for Client: Only show tickets created by them
+  const clientTickets = allTickets.filter(
+    (t: any) => t.createdBy.toString() === CLIENT_ID,
+  );
+
   return (
-    <div className="min-h-screen bg-base-200 p-8 font-sans">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="min-h-screen bg-[#fdfbf7]">
+      <Navbar role="client" />
+
+      <div className="max-w-7xl mx-auto pt-24 px-4 md:px-8 pb-10 space-y-8">
         {/* Header Section */}
-        <header className="flex flex-col md:flex-row justify-between items-center glass-panel p-6 rounded-2xl bg-linear-to-r from-primary-50 to-white">
+        <header className="flex flex-col md:flex-row justify-between items-end border-b-4 border-black pb-6">
           <div>
-            <h1 className="text-3xl font-bold text-gray-800">
-              Panel de Control
+            <h1 className="text-5xl font-black text-black uppercase tracking-tighter mb-2">
+              Dashboard
             </h1>
-            <p className="text-gray-500 mt-1">
-              Bienvenido de nuevo, visualiza tus tickets.
+            <p className="text-gray-600 text-lg font-mono">
+              // Client_View_Mode: User_Only
             </p>
           </div>
-          <div className="flex gap-3 mt-4 md:mt-0">
-            <div className="stats shadow bg-white/50 backdrop-blur-sm">
-              <div className="stat place-items-center py-2 px-4">
-                <div className="stat-title text-xs">Tickets</div>
-                <div className="stat-value text-primary text-2xl">3</div>
-              </div>
+
+          <div className="flex items-center gap-4 mt-6 md:mt-0">
+            <div className="bg-white px-6 py-3 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center">
+              <span className="text-xs text-black uppercase font-bold tracking-wider">
+                My_Tickets
+              </span>
+              <span className="text-3xl font-black text-black">
+                {clientTickets.length}
+              </span>
             </div>
-            <button className="btn btn-primary text-white shadow-lg bg-linear-to-r from-primary-500 to-primary-600 border-none">
-              + Nuevo Ticket
-            </button>
+            <CreateTicketModal />
           </div>
         </header>
 
         {/* Content Section */}
-        <div className="glass-panel p-6 rounded-2xl min-h-[500px]">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-semibold text-gray-700">
-              Tickets Recientes
+        <main className="space-y-6">
+          <div className="flex justify-between items-center border-l-4 border-black pl-4 py-2 bg-gray-100">
+            <h2 className="text-xl font-bold text-black uppercase">
+              My Activity
             </h2>
-            <div className="join">
-              <button className="join-item btn btn-sm btn-active">Todos</button>
-              <button className="join-item btn btn-sm">Abiertos</button>
-              <button className="join-item btn btn-sm">Cerrados</button>
-            </div>
           </div>
 
           <Suspense
             fallback={
-              <div className="flex justify-center p-10">
-                <span className="loading loading-dots loading-lg text-primary"></span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[1, 2, 3].map((i) => (
+                  <div
+                    key={i}
+                    className="h-64 border-2 border-black border-dashed bg-gray-50 flex items-center justify-center font-mono text-gray-400"
+                  >
+                    LOADING_DATA...
+                  </div>
+                ))}
               </div>
             }
           >
-            <ListCard />
+            <ListCard tickets={clientTickets} role="client" />
           </Suspense>
-        </div>
+        </main>
       </div>
     </div>
   );
