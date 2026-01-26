@@ -38,8 +38,8 @@ export const mockTickets: any[] = [
     assignedTo: mockUsers[0]._id,
     status: "open",
     priority: "high",
-    createdAt: new Date(),
-    updatedAt: new Date(),
+    createdAt: new Date(Date.now() - 3600000), // 1 hour ago
+    updatedAt: new Date(Date.now() - 3600000),
   },
   {
     _id: new mongoose.Types.ObjectId("65a0f2234567890123456790"),
@@ -60,6 +60,47 @@ export const mockTickets: any[] = [
     status: "in_progress",
     priority: "medium",
     createdAt: new Date(Date.now() - 172800000), // 2 days ago
+    updatedAt: new Date(),
+  },
+  {
+    _id: new mongoose.Types.ObjectId("65a0f2234567890123456792"),
+    title: "API Timeout",
+    description: "Several endpoints are returning 504 Gateway Timeout errors intermittently.",
+    createdBy: mockUsers[1]._id,
+    assignedTo: mockUsers[0]._id,
+    status: "pending_reply",
+    priority: "high",
+    createdAt: new Date(Date.now() - 1800000), // 30 mins ago
+    updatedAt: new Date(),
+  },
+  {
+    _id: new mongoose.Types.ObjectId("65a0f2234567890123456793"),
+    title: "Update profile picture failed",
+    description: "When I try to upload a PNG file, it says 'invalid format'.",
+    createdBy: mockUsers[1]._id,
+    status: "resolved",
+    priority: "medium",
+    createdAt: new Date(Date.now() - 259200000), // 3 days ago
+    updatedAt: new Date(Date.now() - 86400000),
+  },
+  {
+    _id: new mongoose.Types.ObjectId("65a0f2234567890123456794"),
+    title: "Spelling error in footer",
+    description: "There is a typo in the word 'Copyright' in the footer.",
+    createdBy: mockUsers[1]._id,
+    status: "closed",
+    priority: "low",
+    createdAt: new Date(Date.now() - 604800000), // 7 days ago
+    updatedAt: new Date(Date.now() - 518400000),
+  },
+  {
+    _id: new mongoose.Types.ObjectId("65a0f2234567890123456795"),
+    title: "Server Migration Feedback",
+    description: "The migration went smoothly, but the documentation needs updating.",
+    createdBy: mockUsers[1]._id,
+    status: "in_progress",
+    priority: "low",
+    createdAt: new Date(Date.now() - 43200000), // 12 hours ago
     updatedAt: new Date(),
   },
 ];

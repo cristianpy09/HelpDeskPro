@@ -16,10 +16,17 @@ export default async function Dashboard() {
   const CLIENT_ID = "65a0f1234567890123456790";
 
   const allTickets = await MockDB.getTickets();
-  // Filter for Client: Only show tickets created by them
-  const clientTickets = allTickets.filter(
-    (t: any) => t.createdBy.toString() === CLIENT_ID,
-  );
+  // Filter for Client: Only show tickets created by them and serialize
+  const clientTickets = allTickets
+    .filter((t: any) => t.createdBy.toString() === CLIENT_ID)
+    .map((t: any) => ({
+      ...t,
+      _id: t._id.toString(),
+      createdBy: t.createdBy.toString(),
+      assignedTo: t.assignedTo?.toString(),
+      createdAt: t.createdAt.toISOString(),
+      updatedAt: t.updatedAt.toISOString(),
+    }));
 
   return (
     <div className="min-h-screen bg-[#fdfbf7]">

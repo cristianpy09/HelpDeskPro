@@ -5,7 +5,15 @@ import { MockDB } from "../libs/mockData";
 
 export default async function AgentDashboard() {
   // Agent fetches ALL tickets
-  const allTickets = await MockDB.getTickets();
+  const rawTickets = await MockDB.getTickets();
+  const allTickets = rawTickets.map((t: any) => ({
+    ...t,
+    _id: t._id.toString(),
+    createdBy: t.createdBy.toString(),
+    assignedTo: t.assignedTo?.toString(),
+    createdAt: t.createdAt.toISOString(),
+    updatedAt: t.updatedAt.toISOString(),
+  }));
 
   // Calculate stats
   const criticalCount = allTickets.filter(

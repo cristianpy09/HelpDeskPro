@@ -22,16 +22,34 @@ export default async function TicketDetail({
   const effectiveUserId = role === "agent" ? AGENT_ID : CLIENT_ID;
 
   const tickets = await MockDB.getTickets();
-  const ticket = tickets.find((t: any) => t._id.toString() === id);
-  const comments = await MockDB.getComments(id);
+  const rawTicket = tickets.find((t: any) => t._id.toString() === id);
+  const rawComments = await MockDB.getComments(id);
 
-  if (!ticket) {
+  if (!rawTicket) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#fdfbf7] text-black font-black uppercase">
         Error_404: Ticket_Not_Found
       </div>
     );
   }
+
+  // Manually serialize to plain object for Client Components
+  const ticket = {
+    ...rawTicket,
+    _id: rawTicket._id.toString(),
+    createdBy: rawTicket.createdBy.toString(),
+    assignedTo: rawTicket.assignedTo?.toString(),
+    createdAt: rawTicket.createdAt.toISOString(),
+    updatedAt: rawTicket.updatedAt.toISOString(),
+  };
+
+  const comments = rawComments.map((c: any) => ({
+    ...c,
+    _id: c._id.toString(),
+    ticketId: c.ticketId.toString(),
+    author: c.author.toString(),
+    createdAt: c.createdAt.toISOString(),
+  }));
 
   return (
     <div className="min-h-screen bg-[#fdfbf7] font-mono">

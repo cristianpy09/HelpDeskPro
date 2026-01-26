@@ -7,7 +7,7 @@ type CardProps = {
   prioridad?: "high" | "medium" | "low";
   fechaCreacion?: string;
   descripcion?: string;
-  status?: "open" | "in_progress" | "resolved" | "closed";
+  status?: "open" | "in_progress" | "resolved" | "closed" | "pending_reply";
   role?: string;
 };
 
@@ -43,6 +43,8 @@ export default function Card({
         return "border-green-500 text-green-700";
       case "closed":
         return "border-gray-500 text-gray-600";
+      case "pending_reply":
+        return "border-orange-500 text-orange-700";
       default:
         return "border-black text-black";
     }
